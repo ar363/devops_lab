@@ -2,3 +2,4 @@ venv/
 *.log
 *.pid
 .ipynb_checkpoints/
+remote.git/

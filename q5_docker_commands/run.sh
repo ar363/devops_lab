@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
 # Q5: ps / images / stop / rm / rmi on a throwaway copy, so Q4 keeps running
 set -euo pipefail
-docker image inspect student-portal:v1 >/dev/null 2>&1 || "$(dirname "$(readlink -f "$0")")/../q4_docker_flask/run.sh"
-docker rm -f portal-demo >/dev/null 2>&1 || true
-set -x
-docker tag student-portal:v1 student-portal:demo
-docker run -d --name portal-demo student-portal:demo
+cd "$(dirname "$(readlink -f "$0")")"
+
+# ==================== SETUP (not for record) ====================
+docker build -t student-portal:v1 .
+docker rm -f student-portal >/dev/null 2>&1 || true
+docker run -d --name student-portal -p 5000:5000 student-portal:v1
+
+# ******************** WRITE IN RECORD (as in lab manual) ***********
 docker ps
 docker ps -a
 docker images
-docker stop portal-demo
-docker rm portal-demo
-docker rmi student-portal:demo
-docker ps
+docker stop student-portal
+docker rm student-portal
+docker rmi student-portal:v1
+
+# ==================== RESTORE (not for record) ====================
+docker build -t student-portal:v1 .
+docker rm -f student-portal >/dev/null 2>&1 || true
+docker run -d --name student-portal -p 5000:5000 student-portal:v1    # leave the app running

@@ -8,5 +8,6 @@
   <triggers><hudson.triggers.SCMTrigger><spec></spec></hudson.triggers.SCMTrigger></triggers>
   <builders><hudson.tasks.Shell><command>echo "Building student-portal"
 ls -la
-cat index.html</command></hudson.tasks.Shell></builders>
+echo "Contents of index.html:"
+sed -n '1,80p' index.html</command></hudson.tasks.Shell></builders>
 </project>
