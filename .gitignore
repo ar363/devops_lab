@@ -1,0 +1,9 @@
+.bin/
+venv/
+work/
+remote.git/
+repo/
+*.log
+*.pid
+.ipynb_checkpoints/
+*.docx

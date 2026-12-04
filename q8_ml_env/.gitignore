@@ -1,0 +1,4 @@
+venv/
+*.log
+*.pid
+.ipynb_checkpoints/
