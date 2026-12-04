@@ -15,6 +15,9 @@ printf 'venv/\n*.log\n*.pid\n.ipynb_checkpoints/\nremote.git/\n' > .gitignore
 git remote get-url origin >/dev/null 2>&1 || git remote add origin "$PWD/remote.git"
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: requirements-ml.txt, and the two cells of ml_setup.ipynb
+#   manual's versions: numpy==1.26.2 pandas==2.2.2 scikit-learn==1.3.2 jupyterlab==4.1.0
+#
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements-ml.txt

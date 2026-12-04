@@ -15,6 +15,8 @@ export GIT_CONFIG_KEY_0="url.$HERE/remote.git.insteadOf"
 export GIT_CONFIG_VALUE_0="git@github.com:YOUR_USERNAME/student-portal.git"
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: index.html
+#
 mkdir student-portal && cd student-portal
 cp ../index.html .                      # record: cat > index.html (write the file)
 git init

@@ -24,6 +24,10 @@ git remote add origin git@github.com:YOUR_USERNAME/student-portal.git
 git push -qu origin main
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: only the line added to index.html:
+#   <label>Department: <input type="text" name="department" required></label><br>
+# NOT for record: initial.html
+#
 git checkout -b update-form
 cp ../index.html index.html             # record: edit index.html, add Department line
 git add index.html

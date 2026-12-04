@@ -12,6 +12,10 @@ kind load docker-image student-portal:v1 --name lab
 kubectl config use-context kind-lab
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: deployment.yaml
+#   (manual's image line: YOUR_DOCKER_REGISTRY/student-portal:v1, no imagePullPolicy)
+# NOT for record: kind.yaml, app.py, requirements.txt, Dockerfile
+#
 kubectl apply -f deployment.yaml
 kubectl rollout status deployment/student-portal-deploy --timeout=180s
 kubectl get deployments

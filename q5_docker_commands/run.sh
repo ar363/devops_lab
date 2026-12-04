@@ -9,6 +9,9 @@ docker rm -f student-portal >/dev/null 2>&1 || true
 docker run -d --name student-portal -p 5000:5000 student-portal:v1
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: none, commands only
+# NOT for record: app.py, requirements.txt, Dockerfile (copies from q4)
+#
 docker ps
 docker ps -a
 docker images

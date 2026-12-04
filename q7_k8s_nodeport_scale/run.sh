@@ -14,6 +14,9 @@ kubectl --context kind-lab rollout status deployment/student-portal-deploy --tim
 kubectl config use-context kind-lab
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: service-nodeport.yaml
+# NOT for record: deployment.yaml (q6), kind.yaml, app.py, requirements.txt, Dockerfile
+#
 kubectl apply -f service-nodeport.yaml
 kubectl get svc student-portal-nodeport
 kubectl get nodes -o wide

@@ -43,6 +43,18 @@ wait_build 1
 cd student-portal
 
 # ******************** WRITE IN RECORD (as in lab manual) ***********
+# FILES TO WRITE: none (job.xml and Dockerfile are NOT for record)
+# WRITE these Jenkins UI steps instead:
+#   1. New Item > student-portal-site > Freestyle project
+#   2. Source Code Management > Git > repository URL
+#   3. Build Triggers > GitHub hook trigger for GITScm polling
+#   4. Build step > Execute shell:
+#        echo "Building student-portal"
+#        ls -la
+#        echo "Contents of index.html:"
+#        sed -n '1,80p' index.html
+#   5. GitHub > Settings > Webhooks > http://<jenkins>/github-webhook/ (push event)
+#
 git checkout -b tiny-update
 sed -i "s/Event Registration/Event Registration - Updated/" index.html
 git add index.html
